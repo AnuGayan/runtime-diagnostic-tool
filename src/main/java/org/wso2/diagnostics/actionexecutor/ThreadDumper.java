@@ -75,7 +75,12 @@ public class ThreadDumper implements ActionExecutor {
     public void execute(String folderPath) {
 
         if (new File(folderPath).exists()) { // check whether file exists before dumping.
-            String commandFrame = System.getenv("JAVA_HOME") + "/bin/jstack " + pID;
+            String os = System.getProperty("os.name").toLowerCase();
+            String jstackCmd = "jstack";
+            if (os.contains("win")) {
+                jstackCmd = "jstack.exe";
+            }
+            String commandFrame = System.getenv("JAVA_HOME") + File.separator + "bin" + File.separator + jstackCmd + " " + pID;
 
             for (int counter = 1; counter <= threadDumpCount; counter++) {
                 try {

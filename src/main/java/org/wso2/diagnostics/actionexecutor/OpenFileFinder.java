@@ -56,8 +56,14 @@ public class OpenFileFinder implements ActionExecutor {
     public void execute(String filepath) {
 
         if (new File(filepath).exists()) { // check whether file exists before dumping.
-            String frame = filepath + "/lsof-output.txt ";
-            String command = "lsof -p " + this.processId;
+            String frame = filepath + "/openfiles-output.txt ";
+            String os = System.getProperty("os.name").toLowerCase();
+            String command;
+            if (os.contains("win")) {
+                command = "tasklist /M /FI \"PID eq " + this.processId + "\"";
+            } else {
+                command = "lsof -p " + this.processId;
+            }
 
             try {
                 Process process = Runtime.getRuntime().exec(command);

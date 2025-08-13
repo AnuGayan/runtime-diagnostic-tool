@@ -39,15 +39,11 @@ public class Netstat implements ActionExecutor {
     private String command;
 
     public Netstat() {
-        // read command from configmapholder
-        Map configuration = ConfigMapHolder.getInstance().getConfigMap();
-        ArrayList actionExecutorConfigs = (ArrayList) configuration.get(
-                Constants.TOML_NAME_ACTION_EXECUTOR_CONFIGURATION);
-        for (Object actionExecutorConfig : actionExecutorConfigs) {
-            Map actionExecutorConfigMap = (Map) actionExecutorConfig;
-            if (actionExecutorConfigMap.get("executor").equals("Netstat")) {
-                command = (String) actionExecutorConfigMap.get("command");
-            }
+        String os = System.getProperty("os.name").toLowerCase();
+        if (os.contains("win")) {
+            this.command = "netstat -ano";
+        } else {
+            this.command = "netstat -anp";
         }
     }
 

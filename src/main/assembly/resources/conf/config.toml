@@ -31,7 +31,6 @@ executor = "OpenFileFinder"
 
 [[action_executor_configuration]]
 executor = "Netstat"
-command = "netstat -alt"
 
 [[action_executor_configuration]]
 executor = "ServerInfo"
